@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb Toggler + Password</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #64aee3, #8ba9bc, #c9d8f4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-card {
+            width: 320px;
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .heading {
+            color: #4f79ce;
+            margin-bottom: 15px;
+        }
+
+        .img-bulb {
+            width: 180px;
+            transition: 0.3s;
+        }
+
+        .toggle-btn {
+            margin-top: 15px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(to right, #5279b3, #58a7dc);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .password-box {
+            margin-top: 20px;
+            position: relative;
+            margin-right: 30px;
+            align-items: center;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 10px 30px 10px 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 1.0px;
+            top: 29px;
+            width: 26px;
+            cursor: pointer;
+        }
+
+        .label {
+            text-align: left;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-card">
+        <h1 class="heading">Bulb Toggle</h1>
+
+        <img src="./off.png" id="bulb" class="img-bulb">
+
+        <br>
+        <button class="toggle-btn" onclick="toggleBulb()">Toggle Bulb</button>
+
+        <div class="password-box">
+            <div class="label">Enter Password</div>
+            <input type="password" id="password" class="password-input">
+            <img src="./hide.png" id="eye" class="eye-icon" onclick="togglePassword()">
+        </div>
+    </div>
+
+    <script>
+        const bulbElement = document.getElementById("bulb");
+        const passwordElement = document.getElementById("password");
+        const eyeElement = document.getElementById("eye")
+
+        function toggleBulb() {
+            if (bulbElement.src.includes("off.png")) {
+                bulbElement.src = "on.png";
+            } else {
+                bulbElement.src = "off.png";
+            }
+        }
+        function togglePassword() {
+            if (passwordElement.type === "password") {
+                passwordElement.type = "text";
+                eyeElement.src = "hide.png";
+            } else {
+                passwordElement.type = "password";
+                eyeElement.src = "view.png";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
